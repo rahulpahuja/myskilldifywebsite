@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Dietitian Services</title>
+    <style>
+        /* Base Styles & Typography */
+        :root {
+            --primary-color: #2E7D32; /* Health-focused Green */
+            --secondary-color: #E8F5E9;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #fcfcfc;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        /* Buttons */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            background-color: #1B5E20;
+        }
+
+        /* Layout Utility */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Services Section */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            flex: 1 1 300px;
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        /* Testimonials Section */
+        .testimonials-bg {
+            background-color: #f9f9f9;
+        }
+
+        .testimonials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            flex: 1 1 300px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            margin-top: 15px;
+            font-weight: bold;
+            font-style: normal;
+            color: var(--text-dark);
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+        }
+
+        .contact-info {
+            margin: 30px 0;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Transform Your Health With Expert Nutrition</h1>
+        <p>Personalized diet charts designed by a professional dietitian to help you lose weight, gain mass, or build muscle safely and effectively.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQxW6R5a-wlRFxcMJlfNBjqEae0TkoixeuSIq7t_v1_P8lsA/viewform?usp=publish-editor" target="_blank" class="cta-button">Start Your Consultation Now</a>
+    </header>
+
+    <section class="container" id="services">
+        <h2 style="text-align: center;">My Dietitian Services</h2>
+        <p style="text-align: center;">Science-backed nutrition plans tailored specifically to your lifestyle and goals.</p>
+        
+        <div class="services">
+            <div class="service-card">
+                <h3>Weight Loss</h3>
+                <p>Sustainable, easy-to-follow diet charts focused on fat loss without sacrificing the foods you love or starving yourself.</p>
+            </div>
+            <div class="service-card">
+                <h3>Weight Gain</h3>
+                <p>Nutrient-dense meal planning designed to help you gain healthy weight and improve your overall energy levels.</p>
+            </div>
+            <div class="service-card">
+                <h3>Muscle Building</h3>
+                <p>Protein-optimized and macro-calculated diet plans formulated to support hypertrophy and athletic performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-bg">
+        <div class="container" id="testimonials">
+            <h2 style="text-align: center;">Client Testimonials</h2>
+            <p style="text-align: center;">Real results from people who committed to their health.</p>
+            
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <p>"The weight loss plan was incredibly easy to follow. I didn't feel like I was on a diet, yet I dropped 10kg in three months safely!"</p>
+                    <div class="testimonial-author">- Sarah M.</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"I've always struggled to put on weight. The custom diet chart helped me gain 5kg of clean mass without relying on junk food."</p>
+                    <div class="testimonial-author">- James K.</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Perfect macro breakdown for my gym routine. My muscle recovery has never been better and I'm finally seeing definition."</p>
+                    <div class="testimonial-author">- David L.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container contact" id="contact">
+        <h2>Ready to Change Your Life?</h2>
+        <p>If you have any questions or are ready to get your personalized diet chart, reach out today.</p>
+        
+        <div class="contact-info">
+            <p><strong>Email:</strong> doctor@yourclinic.com</p>
+            <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+        </div>
+
+        <p>The fastest way to get started is by filling out my intake form so I can understand your baseline:</p>
+        <br>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQxW6R5a-wlRFxcMJlfNBjqEae0TkoixeuSIq7t_v1_P8lsA/viewform?usp=publish-editor" target="_blank" class="cta-button">Fill Out The Intake Form</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Expert Dietitian Services. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
