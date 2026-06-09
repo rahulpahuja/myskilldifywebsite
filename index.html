@@ -7,7 +7,7 @@
     <style>
         /* Base Styles & Typography */
         :root {
-            --primary-color: #2E7D32; /* Health-focused Green */
+            --primary-color: #2E7D32; 
             --secondary-color: #E8F5E9;
             --text-dark: #333333;
             --text-light: #666666;
@@ -21,11 +21,16 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+
         body {
             font-family: var(--font-main);
             color: var(--text-dark);
             line-height: 1.6;
             background-color: #fcfcfc;
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
         }
 
         h1, h2, h3 {
@@ -38,6 +43,35 @@
             color: var(--text-light);
         }
 
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(46, 125, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+        }
+
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Buttons */
         .cta-button {
             display: inline-block;
@@ -47,12 +81,15 @@
             text-decoration: none;
             font-weight: bold;
             border-radius: 5px;
-            transition: background-color 0.3s ease;
+            transition: background-color 0.3s ease, transform 0.2s ease;
             text-align: center;
+            animation: pulseGlow 2s infinite; /* Adds attention-grabbing pulse */
         }
 
         .cta-button:hover {
             background-color: #1B5E20;
+            transform: scale(1.05); /* Slight grow on hover */
+            animation: none; /* Stops pulse on hover to feel grounded */
         }
 
         /* Layout Utility */
@@ -67,18 +104,26 @@
         .hero {
             background-color: var(--secondary-color);
             text-align: center;
-            padding: 80px 20px;
+            padding: 100px 20px;
         }
 
         .hero h1 {
             font-size: 3rem;
             color: var(--text-dark);
+            animation: fadeInDown 1s ease-out forwards;
         }
 
         .hero p {
             font-size: 1.2rem;
             max-width: 600px;
             margin: 0 auto 30px auto;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards; /* Delayed start */
+        }
+
+        .hero .cta-button {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards, pulseGlow 2s infinite 2s; /* Delayed start + pulse */
         }
 
         /* Services Section */
@@ -98,6 +143,12 @@
             flex: 1 1 300px;
             text-align: center;
             border-top: 4px solid var(--primary-color);
+            transition: transform 0.4s ease, box-shadow 0.4s ease; /* Smooth hover transition */
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px); /* Lift effect */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); /* Deeper shadow on lift */
         }
 
         /* Testimonials Section */
@@ -120,6 +171,12 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             flex: 1 1 300px;
             font-style: italic;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px) scale(1.02); /* Slight lift and scale */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
         }
 
         .testimonial-author {
@@ -157,41 +214,41 @@
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQxW6R5a-wlRFxcMJlfNBjqEae0TkoixeuSIq7t_v1_P8lsA/viewform?usp=publish-editor" target="_blank" class="cta-button">Start Your Consultation Now</a>
     </header>
 
-    <section class="container" id="services">
+    <section class="container reveal" id="services">
         <h2 style="text-align: center;">My Dietitian Services</h2>
         <p style="text-align: center;">Science-backed nutrition plans tailored specifically to your lifestyle and goals.</p>
         
         <div class="services">
-            <div class="service-card">
+            <div class="service-card reveal">
                 <h3>Weight Loss</h3>
                 <p>Sustainable, easy-to-follow diet charts focused on fat loss without sacrificing the foods you love or starving yourself.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal" style="transition-delay: 0.1s;">
                 <h3>Weight Gain</h3>
                 <p>Nutrient-dense meal planning designed to help you gain healthy weight and improve your overall energy levels.</p>
             </div>
-            <div class="service-card">
+            <div class="service-card reveal" style="transition-delay: 0.2s;">
                 <h3>Muscle Building</h3>
                 <p>Protein-optimized and macro-calculated diet plans formulated to support hypertrophy and athletic performance.</p>
             </div>
         </div>
     </section>
 
-    <section class="testimonials-bg">
+    <section class="testimonials-bg reveal">
         <div class="container" id="testimonials">
             <h2 style="text-align: center;">Client Testimonials</h2>
             <p style="text-align: center;">Real results from people who committed to their health.</p>
             
             <div class="testimonials">
-                <div class="testimonial-card">
+                <div class="testimonial-card reveal">
                     <p>"The weight loss plan was incredibly easy to follow. I didn't feel like I was on a diet, yet I dropped 10kg in three months safely!"</p>
                     <div class="testimonial-author">- Sarah M.</div>
                 </div>
-                <div class="testimonial-card">
+                <div class="testimonial-card reveal" style="transition-delay: 0.1s;">
                     <p>"I've always struggled to put on weight. The custom diet chart helped me gain 5kg of clean mass without relying on junk food."</p>
                     <div class="testimonial-author">- James K.</div>
                 </div>
-                <div class="testimonial-card">
+                <div class="testimonial-card reveal" style="transition-delay: 0.2s;">
                     <p>"Perfect macro breakdown for my gym routine. My muscle recovery has never been better and I'm finally seeing definition."</p>
                     <div class="testimonial-author">- David L.</div>
                 </div>
@@ -199,7 +256,7 @@
         </div>
     </section>
 
-    <section class="container contact" id="contact">
+    <section class="container contact reveal" id="contact">
         <h2>Ready to Change Your Life?</h2>
         <p>If you have any questions or are ready to get your personalized diet chart, reach out today.</p>
         
@@ -216,6 +273,30 @@
     <footer>
         <p>&copy; 2026 Expert Dietitian Services. All rights reserved.</p>
     </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        // Optional: Stop observing once revealed
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15, // Triggers when 15% of the element is visible
+                rootMargin: "0px 0px -50px 0px" // Triggers slightly before it fully hits the bottom
+            });
+
+            reveals.forEach(reveal => {
+                revealObserver.observe(reveal);
+            });
+        });
+    </script>
 
 </body>
 </html>
